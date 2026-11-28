@@ -4,30 +4,33 @@ public class Main {
 
     public static void main(String[] args) {
 
-        int passed = 0;
-        int failed = 0;
 
-        for (int i = 0; i < 256; i++) {
-
-            String binary = BinaryToolkit.decimalToBinary(i);
-
-            binary = "0".repeat(8 - binary.length()) + binary;
-
-            int expected = (byte) i;
-            int actual = BinaryToolkit.signedDecode(binary);
-
-            if (actual == expected) {
-                passed++;
-            } else {
-                failed++;
-
-                System.out.println("Failed: " + binary
-                        + " | Expected: " + expected
-                        + " | Actual: " + actual);
-            }
+        try {
+            BinaryToolkit.getBit(10, -1);
+            System.out.println("FAIL : getBit");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS : getBit");
         }
 
-        System.out.println("Passed: " + passed);
-        System.out.println("Failed: " + failed);
+        try {
+            BinaryToolkit.setBit(10, 32);
+            System.out.println("FAIL : setBit");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS : setBit");
+        }
+
+        try {
+            BinaryToolkit.clearBit(10, 100);
+            System.out.println("FAIL : clearBit");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS : clearBit");
+        }
+
+        try {
+            BinaryToolkit.toggleBit(10, -5);
+            System.out.println("FAIL : toggleBit");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS : toggleBit");
+        }
     }
 }

@@ -3,6 +3,7 @@ package com.chat;
 public class BinaryToolkit {
 
 
+    // cette methode convertire un nb decimale au binaire
     public static  String   decimalToBinary(int n){
         String binary = "";
         int res;
@@ -22,6 +23,7 @@ public class BinaryToolkit {
     }
 
 
+    // cette methode convertire une nb binaire au decimale
     public static  int  binaryToDecimal(String binary){
 
 
@@ -57,7 +59,9 @@ public class BinaryToolkit {
 
 
 
+    // cette methode convertir un nb binaire au decimale signee
     public static int signedDecode(String binary){
+
         int decimal = 0;
         if(binary==null || binary.isEmpty()){
             throw new IllegalArgumentException("il faut entre un nombre binaire");
@@ -75,5 +79,43 @@ public class BinaryToolkit {
             return  (decimal - 256) ;
         }
         return decimal;
+    }
+
+
+    public static boolean  getBit(int n,int i){
+        if (i < 0 || i >= Integer.SIZE) {
+            throw new IllegalArgumentException("position invalide");
+        }
+
+        int mask = 1<<i;
+        return (n&mask) != 0;
+    }
+
+
+    public static int setBit(int n,int i){
+        if (i < 0 || i >= Integer.SIZE) {
+            throw new IllegalArgumentException("position invalide");
+        }
+        int mask = 1<<i;
+        return (n|mask);
+
+    }
+
+    public static int clearBit(int n,int i){
+        if (i < 0 || i >= Integer.SIZE) {
+            throw new IllegalArgumentException("position invalide");
+        }
+        int mask = 1<<i;
+        return (n&(~mask));
+    }
+
+    public static int toggleBit(int n,int i){
+        if (i < 0 || i >= Integer.SIZE) {
+            throw new IllegalArgumentException("position invalide");
+        }
+
+        int mask = 1<<i;
+
+        return (n ^ mask);
     }
 }
